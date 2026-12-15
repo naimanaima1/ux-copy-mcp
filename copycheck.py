@@ -23,9 +23,23 @@ class Finding:
     suggestion: str | None = None
 
 
+def _plural(term: str) -> str:
+    """Regex for a term plus its simple plural, e.g. fee/fees, entry/entries."""
+    lower = term.lower()
+    if len(term) > 1 and lower[-1] == "y" and lower[-2] not in "aeiou":
+        return re.escape(term[:-1]) + "(?:y|ies)"
+    if lower.endswith(("s", "x", "z", "ch", "sh")):
+        return re.escape(term) + "(?:es)?"
+    if term[-1].isalpha():
+        return re.escape(term) + "s?"
+    return re.escape(term)
+
+
 def _term_pattern(term: str) -> re.Pattern[str]:
-    # Whole words or phrases only, so "post" doesn't match inside "posted".
-    return re.compile(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", re.IGNORECASE)
+    # Whole words or phrases only, so "post" doesn't match inside "posted"
+    # and "fee" doesn't match inside "feedback". Simple plurals of the last
+    # word count too, so "fee" also catches "fees".
+    return re.compile(r"(?<![\w-])" + _plural(term) + r"(?![\w-])", re.IGNORECASE)
 
 
 def _load_json(path: Path, key: str) -> list[dict[str, Any]]:
@@ -94,7 +108,15 @@ def check_terms(text: str, rules: Rules) -> list[Finding]:
             if needs:
                 message = f"{message} Needs: {needs}.".strip()
             findings.append(Finding("fix", f"claim:{claim['term']}", m.group(0), message))
-    return findings
+    # A word can sit on a list twice (say "tag" and "tags"); report it once.
+    seen: set[tuple[str, str]] = set()
+    unique: list[Finding] = []
+    for f in findings:
+        key = (f.rule, f.found.lower())
+        if key not in seen:
+            seen.add(key)
+            unique.append(f)
+    return unique
 
 
 def check_pattern(text: str, pattern: dict[str, Any]) -> list[Finding]:

@@ -28,3 +28,12 @@ def test_lookup_finds_glossary_and_patterns():
     result = lookup("button", RULES)
     assert result["ui_patterns"]
     assert lookup("login", RULES)["glossary"][0]["preferred"] == "Sign in"
+
+
+def test_plurals_and_whole_words():
+    from copycheck import _term_pattern
+    assert _term_pattern("fee").search("Pay the fees")
+    assert not _term_pattern("fee").search("Send feedback")
+    assert _term_pattern("entry").search("two entries")
+    assert _term_pattern("tax").search("taxes")
+    assert not _term_pattern("post").search("posted")

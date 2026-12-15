@@ -54,6 +54,21 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit config), wit
 }
 ```
 
+On Windows, write the path with forward slashes (or doubled backslashes), and give the full path to Python if Claude Desktop can't find it. Run `where python` in Command Prompt to get it:
+
+```json
+{
+  "mcpServers": {
+    "ux-copy": {
+      "command": "C:/Users/you/AppData/Local/Programs/Python/Python312/python.exe",
+      "args": ["C:/Users/you/ux-copy-mcp/server.py"]
+    }
+  }
+}
+```
+
+On a Mac, if the server doesn't start, use the full path from `which python3` as the command.
+
 Restart Claude Desktop, then ask: *"Check this error message with ux-copy: Oops! Invalid input."*
 
 ## Make the rules yours
