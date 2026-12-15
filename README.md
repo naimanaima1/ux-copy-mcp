@@ -106,3 +106,7 @@ It prints a verdict for every row and exits with an error if anything needs fixi
 - `check_live_url`: pull the text from a page and check it.
 - A finance version with a finance glossary and audience rules: [finance-copy-mcp](https://github.com/naimanaima1/finance-copy-mcp).
 - A builder that turns an existing style guide into these rule files.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
