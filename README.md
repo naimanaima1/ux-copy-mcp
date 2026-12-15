@@ -2,6 +2,8 @@
 
 **ux-copy-mcp is an MCP server that checks UI copy against your own writing rules, inside Claude or any app that speaks MCP.**
 
+![ux-copy-mcp checking six UI strings: one passes, one needs a check, four need fixing](docs/demo.gif)
+
 Your style guide lives in a doc nobody opens once work moves fast. This puts it where the writing happens. Ask your AI assistant to check a button, an error or an empty state, and it gets back exactly which of *your* rules the copy breaks, and why.
 
 ```text
