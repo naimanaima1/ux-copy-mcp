@@ -1,0 +1,54 @@
+{
+  "ui_patterns": [
+    {
+      "surface": "any",
+      "rule": "Applies to all copy.",
+      "ban": ["simply", "please note", "in order to", "click here", "utilize"],
+      "ban_reason": "Cut filler and vague link text. Say the plain thing."
+    },
+    {
+      "surface": "primary_button",
+      "rule": "Start with a verb and name the outcome, e.g. “Save draft”.",
+      "max_words": 3,
+      "no_exclamation": true,
+      "ban": ["submit", "ok", "click", "yes", "no"],
+      "ban_reason": "A button says what happens when you press it, not a generic word."
+    },
+    {
+      "surface": "secondary_button",
+      "rule": "Name the alternative action, e.g. “Keep editing”.",
+      "max_words": 3,
+      "no_exclamation": true,
+      "ban": ["click", "ok"],
+      "ban_reason": "A button says what happens when you press it."
+    },
+    {
+      "surface": "error_message",
+      "rule": "State what happened in plain language and give the next clear step.",
+      "max_words": 30,
+      "no_exclamation": true,
+      "ban": ["invalid", "illegal", "fatal", "you failed", "you forgot", "error code"],
+      "ban_reason": "Don't blame the reader or show system words. Say what to fix."
+    },
+    {
+      "surface": "empty_state",
+      "rule": "Say what will appear here and how to add the first one.",
+      "max_words": 25,
+      "no_exclamation": true,
+      "ban": ["nothing here", "no data"],
+      "ban_reason": "Tell people what belongs here and how to start."
+    },
+    {
+      "surface": "confirmation",
+      "rule": "State the outcome in past tense, e.g. “Invoice sent”.",
+      "max_words": 8,
+      "no_exclamation": true
+    },
+    {
+      "surface": "tooltip",
+      "rule": "Explain one thing in one sentence.",
+      "max_words": 20,
+      "max_chars": 140
+    }
+  ]
+}

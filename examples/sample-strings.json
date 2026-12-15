@@ -1,0 +1,15 @@
+{
+  "strings": [
+    {"surface": "primary_button", "copy": "Save draft", "expect": "pass"},
+    {"surface": "primary_button", "copy": "Submit", "expect": "fix"},
+    {"surface": "primary_button", "copy": "Click here to continue now!", "expect": "fix"},
+    {"surface": "confirmation", "copy": "Successfully saved!", "expect": "fix"},
+    {"surface": "confirmation", "copy": "Invoice sent", "expect": "pass"},
+    {"surface": "error_message", "copy": "Oops! Invalid input.", "expect": "fix"},
+    {"surface": "error_message", "copy": "We couldn't save your changes. Check your connection and try again.", "expect": "pass"},
+    {"surface": "empty_state", "copy": "No data", "expect": "fix"},
+    {"surface": "empty_state", "copy": "Your saved routines show up here. Add your first one to get started.", "expect": "pass"},
+    {"surface": "any", "copy": "Login to update your preferences.", "expect": "fix"},
+    {"surface": "tooltip", "copy": "Remove takes this item off your list. You can add it back later.", "expect": "check"}
+  ]
+}

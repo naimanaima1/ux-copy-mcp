@@ -1,0 +1,43 @@
+{
+  "terms": [
+    {
+      "preferred": "Saved",
+      "avoid": ["successfully saved", "save successful"],
+      "context": "Confirmations and feedback messages",
+      "rule": "State the outcome calmly without filler."
+    },
+    {
+      "preferred": "Sign in",
+      "avoid": ["login", "log in", "logon"],
+      "watch": ["sign on"],
+      "context": "Buttons, links and headings for getting into an account",
+      "rule": "Use “Sign in” and “Sign out” everywhere, as a verb and on buttons."
+    },
+    {
+      "preferred": "Sign up",
+      "avoid": ["register", "registration"],
+      "watch": ["create account"],
+      "context": "Making a new account",
+      "rule": "Use “Sign up” for making an account; keep “Sign in” for coming back."
+    },
+    {
+      "preferred": "Delete",
+      "avoid": ["nuke", "trash it"],
+      "watch": ["remove"],
+      "context": "Destructive actions",
+      "rule": "Use “Delete” when it can't be undone and “Remove” when it only takes something out of a list."
+    },
+    {
+      "preferred": "Something went wrong",
+      "avoid": ["oops", "uh oh", "whoops", "an error has occurred"],
+      "context": "Error messages",
+      "rule": "Say what happened in plain words, then the next step."
+    },
+    {
+      "preferred": "Settings",
+      "avoid": ["preferences", "options", "config"],
+      "context": "Navigation and links",
+      "rule": "Use one name for the settings area everywhere."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[project]
+name = "ux-copy-mcp"
+version = "0.1.0"
+description = "An MCP server that checks UI copy against your own voice, glossary and UI pattern rules."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
